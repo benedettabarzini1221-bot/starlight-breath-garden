@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data:; media-src 'self' blob:;" />
+<title>Starlight Breath Garden</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <h1>🌙 Starlight Breath Garden</h1>
+  <p class="tagline">Breathe in, the stars wake. Breathe out, the garden blooms for a sleepy black cat. No hands, no keyboard — just your breath, sensed by camera.</p>
+  <div id="simBanner" class="sim-banner" hidden>SIMULATED SIGNAL — UI PREVIEW ONLY · NOT A LIVE MEASUREMENT</div>
+  <div id="liveBanner" class="live-banner" hidden>● LIVE — SmartSpectra SDK signal</div>
+</header>
+
+<main>
+  <section class="stage">
+    <canvas id="garden" width="860" height="560" aria-label="A star garden that responds to your breathing"></canvas>
+    <div class="hud" aria-live="polite">
+      <span id="phaseLabel">Ready when you are</span>
+      <span id="guideLabel"></span>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="preview-wrap">
+      <video id="preview" autoplay muted playsinline></video>
+      <div id="validationHint" class="hint">Camera preview appears here after you start.</div>
+    </div>
+
+    <div class="readouts">
+      <div><label>Breathing</label><strong id="breathRate">—</strong><small>breaths/min</small></div>
+      <div><label>Pulse</label><strong id="pulseRate">—</strong><small>bpm</small></div>
+      <div><label>HRV (RMSSD)</label><strong id="hrv">—</strong><small>ms</small></div>
+    </div>
+    <div class="score">
+      <span>⭐ Seeds <strong id="seeds">0</strong></span>
+      <span>🌸 Blooms <strong id="blooms">0</strong></span>
+      <span>Level <strong id="level">1</strong></span>
+      <span>Harmony <strong id="harmony">0%</strong></span>
+    </div>
+
+    <fieldset class="consent">
+      <legend>Before the camera opens</legend>
+      <p>This game uses your camera with the Presage SmartSpectra SDK to sense breathing (and optionally pulse / blinking) in real time, on this device session only. Video is <strong>not recorded, stored, or uploaded by this app</strong>. Nothing is saved when you close it. This is a general-wellness game, not a medical device; it does not diagnose or treat anything.</p>
+      <label class="check"><input type="checkbox" id="consentBox" /> I understand and consent to camera-based breathing sensing for this session.</label>
+    </fieldset>
+
+    <label class="key">Presage API key
+      <input type="password" id="apiKey" placeholder="Paste key from physiology.presagetech.com" autocomplete="off" />
+    </label>
+    <label class="check"><input type="checkbox" id="faceToggle" /> Also sense blinking (cat blinks with you)</label>
+    <label class="check"><input type="checkbox" id="cardioToggle" /> Also sense pulse + HRV (needs a cardio-enabled key)</label>
+    <label class="check"><input type="checkbox" id="calmToggle" /> Reduced motion / high contrast</label>
+
+    <div class="buttons">
+      <button id="startBtn" disabled>▶ Start live breathing</button>
+      <button id="stopBtn" disabled>■ Stop</button>
+      <button id="simBtn">Preview UI (simulated)</button>
+    </div>
+    <p id="status" class="status" aria-live="polite">Paste your API key, tick consent, then start. No key yet? Preview the UI with a clearly-labelled simulated signal.</p>
+  </aside>
+</main>
+<script src="dist/renderer.bundle.js"></script>
+</body>
+</html>

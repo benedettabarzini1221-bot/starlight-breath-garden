@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  },
+  "description": "A hands-free breathing game powered by the Presage SmartSpectra Node.js SDK. Your breath blooms a star garden for a sleepy black cat.",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "esbuild": "^0.24.0"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "name": "starlight-breath-garden",
+  "scripts": {
+    "bundle": "esbuild src/renderer.js --bundle --platform=browser --format=iife --outfile=dist/renderer.bundle.js",
+    "start": "npm run bundle && electron .",
+    "test": "node --test test/game-logic.test.mjs"
+  },
+  "type": "commonjs",
+  "version": "1.0.0"
+}
